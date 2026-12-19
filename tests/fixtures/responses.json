@@ -1,0 +1,78 @@
+{
+  "convert": {
+    "ok": true,
+    "data": {
+      "results": [
+        {
+          "filename": "photo.jpg",
+          "token": "tok_abc123",
+          "format": "webp",
+          "mime": "image/webp",
+          "bytesIn": 482113,
+          "bytesOut": 96240,
+          "saved": 385873,
+          "savedPercent": 80,
+          "downloadUrl": "/v1/download/tok_abc123",
+          "expiresAt": "2026-12-19T12:00:00.000Z"
+        }
+      ],
+      "quota": { "limit": 5000, "remaining": 4123 }
+    }
+  },
+  "batch": {
+    "ok": true,
+    "data": {
+      "id": "b6c0c1f0-1111-4444-8888-000000000001",
+      "status": "completed",
+      "total": 2,
+      "finished": 2,
+      "succeeded": 2,
+      "failed": 0,
+      "featureKey": "convert",
+      "createdAt": "2026-12-19T10:00:00.000Z",
+      "webhook": { "sentAt": "2026-12-19T10:00:05.000Z" },
+      "items": [
+        {
+          "id": "11111111-1111-4111-8111-000000000001",
+          "filename": "a.jpg",
+          "status": "done",
+          "downloadUrl": "/v1/download/tok_a",
+          "bytesIn": 200000,
+          "bytesOut": 50000,
+          "saved": 150000,
+          "error": null,
+          "expiresAt": "2026-12-20T10:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "ok": true,
+    "data": {
+      "kind": "org",
+      "maxFiles": 20,
+      "maxRequestFileBytes": 26214400,
+      "maxFileBytes": 10485760,
+      "convert": { "limit": 5000, "remaining": 4123, "overage": true },
+      "optimize": { "limit": 5000, "remaining": 4123, "overage": true },
+      "avif": { "allowed": true, "upgradeTo": null }
+    }
+  },
+  "usageEstimate": {
+    "ok": true,
+    "data": {
+      "feature": "optimize",
+      "requested": 100,
+      "included": 5000,
+      "used": 4950,
+      "remaining": 50,
+      "unitsFromQuota": 50,
+      "unitsOverage": 50,
+      "overageUnitPriceToman": 500,
+      "overageCostToman": 25000,
+      "walletBalanceToman": 100000,
+      "sufficient": true,
+      "reason": null
+    }
+  }
+}

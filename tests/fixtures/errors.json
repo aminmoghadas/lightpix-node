@@ -1,0 +1,57 @@
+[
+  {
+    "status": 400,
+    "body": { "ok": false, "error": "فرمت نامعتبر", "code": "invalid_request", "requestId": "req-400" },
+    "expectedClass": "ValidationError"
+  },
+  {
+    "status": 401,
+    "body": { "ok": false, "error": "کلید API نامعتبر است", "code": "unauthorized", "requestId": "req-401" },
+    "expectedClass": "AuthenticationError"
+  },
+  {
+    "status": 402,
+    "body": { "ok": false, "error": "سهمیه تمام شده است", "code": "quota_exceeded", "requestId": "req-402" },
+    "expectedClass": "QuotaExceededError"
+  },
+  {
+    "status": 403,
+    "body": { "ok": false, "error": "خروجی AVIF در پلن شما نیست", "code": "plan_limit", "data": { "limit": "avif", "allowed": false }, "requestId": "req-403" },
+    "expectedClass": "PlanLimitError"
+  },
+  {
+    "status": 404,
+    "body": { "ok": false, "error": "batch یافت نشد", "code": "not_found", "requestId": "req-404" },
+    "expectedClass": "NotFoundError"
+  },
+  {
+    "status": 409,
+    "body": { "ok": false, "error": "درخواست در حال پردازش است", "code": "conflict", "requestId": "req-409" },
+    "expectedClass": "ConflictError"
+  },
+  {
+    "status": 413,
+    "body": { "ok": false, "error": "حجم فایل بیش از حد مجاز است", "code": "file_too_large", "requestId": "req-413" },
+    "expectedClass": "PayloadTooLargeError"
+  },
+  {
+    "status": 415,
+    "body": { "ok": false, "error": "فرمت پشتیبانی نمی‌شود", "code": "unsupported_media_type", "requestId": "req-415" },
+    "expectedClass": "UnsupportedMediaTypeError"
+  },
+  {
+    "status": 422,
+    "body": { "ok": false, "error": "تصویر خراب است", "code": "unprocessable_entity", "requestId": "req-422" },
+    "expectedClass": "ValidationError"
+  },
+  {
+    "status": 429,
+    "body": { "ok": false, "error": "سقف درخواست پر شد", "code": "rate_limited", "requestId": "req-429" },
+    "expectedClass": "RateLimitError"
+  },
+  {
+    "status": 503,
+    "body": { "ok": false, "error": "صف شلوغ است", "code": "service_unavailable", "requestId": "req-503" },
+    "expectedClass": "ServerError"
+  }
+]

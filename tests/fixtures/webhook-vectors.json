@@ -1,0 +1,55 @@
+{
+  "toleranceSeconds": 300,
+  "cases": [
+    {
+      "name": "valid_batch_completed",
+      "secret": "whsec_fixture_secret_0123456789",
+      "deliveryId": "del-11111111-2222-4333-8444-555555555555",
+      "timestamp": "1760000000",
+      "now": 1760000060,
+      "rawBody": "{\"id\":\"b6c0c1f0-1111-4444-8888-000000000001\",\"status\":\"completed\",\"total\":1,\"finished\":1,\"succeeded\":1,\"failed\":0}",
+      "signature": "v1=55dfb4ed0205545d6158389bde3479972641f6d75c445c6dcdd81052d2911b1d",
+      "valid": true
+    },
+    {
+      "name": "valid_utf8_persian_body",
+      "secret": "whsec_fixture_secret_0123456789",
+      "deliveryId": "del-utf8-0001",
+      "timestamp": "1760000100",
+      "now": 1760000105,
+      "rawBody": "{\"event\":\"batch.completed\",\"note\":\"تصویر محصول — ذخیره شد\"}",
+      "signature": "v1=1935430dbd9da1260216a21b744a1bb562b4144e4ae81a04f3df6f2a55e40860",
+      "valid": true
+    },
+    {
+      "name": "invalid_signature",
+      "secret": "whsec_fixture_secret_0123456789",
+      "deliveryId": "del-bad-sig",
+      "timestamp": "1760000000",
+      "now": 1760000060,
+      "rawBody": "{\"id\":\"b6c0c1f0-1111-4444-8888-000000000001\",\"status\":\"completed\",\"total\":1,\"finished\":1,\"succeeded\":1,\"failed\":0}",
+      "signature": "v1=0000000000000000000000000000000000000000000000000000000000000000",
+      "valid": false
+    },
+    {
+      "name": "expired_timestamp",
+      "secret": "whsec_fixture_secret_0123456789",
+      "deliveryId": "del-expired",
+      "timestamp": "1760000000",
+      "now": 1760000400,
+      "rawBody": "{\"id\":\"b6c0c1f0-1111-4444-8888-000000000001\",\"status\":\"completed\",\"total\":1,\"finished\":1,\"succeeded\":1,\"failed\":0}",
+      "signature": "v1=02bffe158853f78d1f0cc969072a11ced09abc285066f3ec25af2fbfe5e8486b",
+      "valid": false
+    },
+    {
+      "name": "tampered_body",
+      "secret": "whsec_fixture_secret_0123456789",
+      "deliveryId": "del-tampered",
+      "timestamp": "1760000000",
+      "now": 1760000010,
+      "rawBody": "{\"id\":\"b6c0c1f0-1111-4444-8888-000000000001\",\"status\":\"completed\",\"total\":1,\"finished\":1,\"succeeded\":1,\"failed\":0} ",
+      "signature": "v1=1a8050ec16e1257867445e38a75a3a69e42a4e4c8e6d860b036f78cccdbe4f76",
+      "valid": false
+    }
+  ]
+}

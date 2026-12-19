@@ -1,0 +1,29 @@
+{
+  "name": "@lightpix/sdk",
+  "version": "1.0.0",
+  "description": "Official Node.js / TypeScript SDK for the Lightpix image optimization & conversion API (lwp.ir).",
+  "license": "MIT",
+  "homepage": "https://lwp.ir/developers",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/contract.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": ["lightpix", "image", "optimization", "webp", "avif", "compression", "sdk"]
+}
